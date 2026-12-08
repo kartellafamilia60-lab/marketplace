@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MAHEND STORE✨ — Curated Digital Passes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #fcfcfd;
+      --white: #ffffff;
+      --ink: #18181b;
+      --sub: #71717a;
+      --line: #e4e4e7;
+      --cobalt: #2563eb;
+      --cobalt-soft: #eff6ff;
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      line-height: 1.5;
+      padding-bottom: 40px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    /* Top Minimal Bar */
+    .topbar {
+      border-bottom: 1px solid var(--line);
+      background: rgba(252, 252, 253, 0.9);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .topbar-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .store-mark {
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .store-mark .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--cobalt);
+    }
+
+    .top-meta {
+      font-size: 12px;
+      color: var(--sub);
+      font-weight: 500;
+    }
+
+    /* Editorial Masthead */
+    .masthead {
+      padding: 36px 0 24px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .masthead-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--cobalt);
+      margin-bottom: 10px;
+    }
+
+    .masthead h1 {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-weight: 400;
+      font-size: clamp(42px, 9vw, 64px);
+      line-height: 1.02;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+
+    .masthead h1 em {
+      font-style: italic;
+      color: var(--cobalt);
+    }
+
+    .masthead-sub {
+      font-size: 14px;
+      color: var(--sub);
+      max-width: 480px;
+    }
+
+    /* Filter & Search Strip */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 18px 0;
+    }
+
+    .seg-group {
+      display: inline-flex;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 3px;
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--sub);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 7px 13px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: 0.18s;
+    }
+
+    .seg-btn.active {
+      background: var(--ink);
+      color: var(--white);
+    }
+
+    .search-mini {
+      flex: 1;
+      min-width: 190px;
+      max-width: 260px;
+      position: relative;
+    }
+
+    .search-mini input {
+      width: 100%;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-family: inherit;
+      font-size: 13px;
+      color: var(--ink);
+      outline: none;
+    }
+
+    .search-mini input:focus {
+      border-color: var(--cobalt);
+    }
+
+    /* Catalog List / Cards */
+    .catalog {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    @media (max-width: 580px) {
+      .catalog {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .item-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .item-card:hover {
+      border-color: #a1a1aa;
+      transform: translateY(-2px);
+    }
+
+    .item-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .item-index {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--sub);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .item-period {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--cobalt);
+      background: var(--cobalt-soft);
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+
+    .item-showcase {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .item-thumb {
+      width: 62px;
+      height: 62px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: #fafafa;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .item-thumb img {
+      width: 44px;
+      height: 44px;
+      object-fit: contain;
+      border-radius: 10px;
+    }
+
+    .item-title {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .item-note {
+      font-size: 12.5px;
+      color: var(--sub);
+      margin-top: 2px;
+    }
+
+    .item-price-line {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      padding-top: 12px;
+      border-top: 1px dashed var(--line);
+      margin-bottom: 12px;
+    }
+
+    .item-price {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .item-price small {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--sub);
+    }
+
+    .spec-toggle {
+      background: none;
+      border: none;
+      color: var(--sub);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .item-specs {
+      display: none;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      font-size: 12px;
+      color: #3f3f46;
+    }
+
+    .item-specs.open {
+      display: block;
+    }
+
+    .item-specs ul {
+      padding-left: 16px;
+      display: grid;
+      gap: 4px;
+    }
+
+    .order-cta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--ink);
+      color: var(--white);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      transition: background 0.18s;
+    }
+
+    .order-cta:hover {
+      background: var(--cobalt);
+    }
+
+    /* Dedicated Help & Stock Section at Bottom */
+    .help-section {
+      margin-top: 28px;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .help-copy h2 {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 3px;
+    }
+
+    .help-copy p {
+      font-size: 12.5px;
+      color: var(--sub);
+    }
+
+    .help-wa-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--ink);
+      color: var(--white);
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 10px;
+      white-space: nowrap;
+      transition: background 0.18s;
+    }
+
+    .help-wa-btn:hover {
+      background: var(--ok);
+    }
+
+    /* Footer Note */
+    .foot-note {
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--sub);
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="store-mark">
+        <span class="dot"></span>
+        <span>MAHEND STORE✨</span>
+      </div>
+      <div class="top-meta">Katalog Digital • Ready</div>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <section class="masthead">
+      <div class="masthead-kicker">Edisi Katalog Terpilih</div>
+      <h1>Akun &amp; lisensi <em>hemat</em><br>untuk kreator harian.</h1>
+      <p class="masthead-sub">
+        Pilihan paket editing dan hiburan dengan harga ramah kantong. Klik detail untuk cek benefit, lalu lanjut order langsung ke WhatsApp.
+      </p>
+    </section>
+
+    <div class="toolbar">
+      <div class="seg-group" role="tablist">
+        <button class="seg-btn active" data-filter="all">Semua (4)</button>
+        <button class="seg-btn" data-filter="edit">Editing</button>
+        <button class="seg-btn" data-filter="media">Musik &amp; Film</button>
+      </div>
+      <div class="search-mini">
+        <input type="search" id="filterInput" placeholder="Cari nama produk..." />
+      </div>
+    </div>
+
+    <main class="catalog" id="catalogGrid"></main>
+
+    <section class="help-section" aria-label="Bantuan dan tanya stok">
+      <div class="help-copy">
+        <h2>Butuh bantuan atau tanya stok?</h2>
+        <p>Hubungi admin langsung lewat WhatsApp untuk cek ketersediaan akun, S&amp;K garansi, atau pertanyaan lain.</p>
+      </div>
+      <a id="helpWa" href="#" target="_blank" rel="noopener noreferrer" class="help-wa-btn">
+        Tanya Admin via WA →
+      </a>
+    </section>
+
+    <footer class="foot-note">
+      <span>MAHEND STORE✨ — Transaksi langsung via chat admin.</span>
+      <span>&copy; <span id="yr"></span></span>
+    </footer>
+  </div>
+
+  <script>
+    // Ganti dengan nomor WA kamu (contoh: 6281234567890)
+    const WA_NUMBER = "6285732701503";
+
+    const items = [
+      {
+        num: "01",
+        id: "am",
+        name: "Alight Motion",
+        cat: "edit",
+        duration: "1 Tahun",
+        price: "Rp 2.000",
+        unit: "/ tahun",
+        note: "Keyframes, efek, dan ekspor tanpa watermark.",
+        img: "https://play-lh.googleusercontent.com/LRjRXaVEtoeHyiFcnMLCHs1ZJV8Q4q70PggflRDAfgOkulzFTbJg65y0drg6Yapo22Xoos_XCbyh7EgycBhQ",
+        specs: [
+          "Durasi aktif 1 tahun",
+          "Cocok untuk edit video & motion",
+          "Garansi sesuai S&K toko"
+        ]
+      },
+      {
+        num: "02",
+        id: "spotify",
+        name: "Spotify",
+        cat: "media",
+        duration: "1 Bulan",
+        price: "Rp 17.000",
+        unit: "/ bulan",
+        note: "Dengerin musik & podcast tanpa gangguan iklan.",
+        img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Spotify_icon.svg/3840px-Spotify_icon.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+        specs: [
+          "Durasi aktif 1 bulan",
+          "Bebas iklan & skip lagu",
+          "Support pemutaran offline"
+        ]
+      },
+      {
+        num: "03",
+        id: "netflix",
+        name: "Netflix",
+        cat: "media",
+        duration: "1 Bulan",
+        price: "Rp 30.000",
+        unit: "/ bulan",
+        note: "Tontonan film & series untuk santai tiap hari.",
+        img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Netflix_icon.svg/3840px-Netflix_icon.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+        specs: [
+          "Durasi aktif 1 bulan",
+          "Kualitas gambar tajam & subtitle Indo",
+          "Panduan pemakaian diberikan saat order"
+        ]
+      },
+      {
+        num: "04",
+        id: "capcut",
+        name: "CapCut Pro",
+        cat: "edit",
+        duration: "1 Bulan",
+        price: "Rp 28.000",
+        unit: "/ bulan",
+        note: "Fitur Pro lengkap buat template, efek, & audio.",
+        img: "https://upload.wikimedia.org/wikipedia/commons/0/0c/Capcut-icon.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+        specs: [
+          "Durasi aktif 1 bulan",
+          "Akses aset & efek khusus Pro",
+          "Proses cepat setelah konfirmasi"
+        ]
+      }
+    ];
+
+    const grid = document.getElementById("catalogGrid");
+    const filterInput = document.getElementById("filterInput");
+    const segButtons = document.querySelectorAll(".seg-btn");
+
+    let currentCat = "all";
+    let currentQuery = "";
+
+    function waLink(item) {
+      const msg = `Halo admin *MAHEND STORE✨*, mau order:\n• Item: *${item.name}*\n• Durasi: ${item.duration}\n• Harga: ${item.price} ${item.unit}`;
+      return `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
+    }
+
+    document.getElementById("helpWa").href =
+      `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent("Halo admin *MAHEND STORE✨*, saya mau tanya stok dan info produk.")}`;
+
+    window.toggleSpec = function (id) {
+      const el = document.getElementById("spec-" + id);
+      if (el) el.classList.toggle("open");
+    };
+
+    function draw() {
+      const filtered = items.filter((it) => {
+        const okCat = currentCat === "all" || it.cat === currentCat;
+        const okText = it.name.toLowerCase().includes(currentQuery.toLowerCase());
+        return okCat && okText;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = `<p style="grid-column:1/-1;text-align:center;color:#71717a;padding:30px 0;font-size:13.5px;">Tidak ada produk yang cocok.</p>`;
+        return;
+      }
+
+      grid.innerHTML = filtered
+        .map(
+          (it) => `
+          <article class="item-card">
+            <div>
+              <div class="item-head">
+                <span class="item-index">#${it.num}</span>
+                <span class="item-period">${it.duration}</span>
+              </div>
+              <div class="item-showcase">
+                <div class="item-thumb">
+                  <img src="${it.img}" alt="${it.name}" loading="lazy" />
+                </div>
+                <div>
+                  <h2 class="item-title">${it.name}</h2>
+                  <p class="item-note">${it.note}</p>
+                </div>
+              </div>
+              <div class="item-price-line">
+                <div class="item-price">${it.price} <small>${it.unit}</small></div>
+                <button type="button" class="spec-toggle" onclick="toggleSpec('${it.id}')">Detail</button>
+              </div>
+              <div class="item-specs" id="spec-${it.id}">
+                <ul>
+                  ${it.specs.map((s) => `<li>${s}</li>`).join("")}
+                </ul>
+              </div>
+            </div>
+            <a class="order-cta" href="${waLink(it)}" target="_blank" rel="noopener noreferrer">
+              Order ${it.name} →
+            </a>
+          </article>
+        `
+        )
+        .join("");
+    }
+
+    filterInput.addEventListener("input", (e) => {
+      currentQuery = e.target.value.trim();
+      draw();
+    });
+
+    segButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        segButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentCat = btn.dataset.filter;
+        draw();
+      });
+    });
+
+    document.getElementById("yr").textContent = new Date().getFullYear();
+    draw();
+  </script>
+</body>
+</html>
